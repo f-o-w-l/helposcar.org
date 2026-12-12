@@ -1,0 +1,19 @@
+{
+	"name": "helposcar.org",
+	"version": "1.0.0",
+	"description": "The OSCAR Foundation website",
+	"author": "Oliver Luke Fowler <olfowler@pm.me> (https://github.com/f-o-w-l)>",
+	"license": "MIT",
+	"scripts": {
+		"dev": "wrangler dev --config backend/wrangler.toml",
+		"deploy": "wrangler deploy --config backend/wrangler.toml",
+		"preview": "wrangler versions upload --config backend/wrangler.toml",
+		"types": "wrangler types backend/worker-configuration.d.ts --config backend/wrangler.toml",
+		"lint": "biome check",
+		"format": "biome check --write"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"@types/node": "^26.6.11"
+	}
+}
