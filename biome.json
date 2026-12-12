@@ -7,7 +7,17 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!**/public", "!**/worker-configuration.d.ts"]
+		"includes": [
+			"**",
+			"!LICENSE",
+			"!**/*.toml",
+			"!**/.nvmrc",
+			"!**/public",
+			"!**/worker-configuration.d.ts",
+			"!**/*.svg",
+			"!new_frontend_mockup",
+			"!new_images"
+		]
 	},
 	"formatter": {
 		"enabled": true,

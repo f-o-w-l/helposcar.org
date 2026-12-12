@@ -1,5 +1,9 @@
 node_modules
-
-public
+dist
 
 **.vars
+
+*.pdf
+**/public/images/**
+new_frontend_mockup
+new_images

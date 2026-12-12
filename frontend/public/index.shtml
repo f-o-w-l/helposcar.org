@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Muli&display=swap" rel="stylesheet">  
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>The OSCAR Foundation - Home</title>
+  <meta name="description"       content="Financial Help for Pets' Rehabilitation :: The OSCAR Foundation">
+  <meta name="keywords"               content="financial help for pet rehabilitation, Oscar, OSCAR Foundation, rehabilitation, dog rehabilitation, cat rehab">
+  <meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+  <link href="images/favicon.ico" rel="shortcut icon">
+  <meta name="google-site-verification" content="1vvnB44QrOa91kgYIsYc1dbpV9kb8sWfBjoTcLPn1d8" />
+  <link href="OSCAR-style.css" rel="stylesheet" type="text/css">
+
+  <meta name="google-site-verification" content="3Cr6AejD5sGucb8mgXXQW6mXrFtlMRDAXvXdk6zU1hE" />
+  <meta name="msvalidate.01" content="684705DD8FC42BAC09FCFFB2FD1928E8" />
+  <style>
+./** box-white { background: #FFF; border: .1em solid #000; color: #000; padding: 4em; } **/
+.row      { margin: 0 auto;  overflow: hidden; text-align: center;  width: 95%; }
+.grid-half  {width: 48%; text-align: center;}  
+.grid-full  {width: 90%; text-align: center;}  
+H2.anton                    { color: #000;  font: 1.45em/1.4em 'Anton', sans-serif;  }
+H2.muli                     { color: #000;  font: 1.3em bold 'Muli', sans-serif; font-variant: small-caps; }
+/**.img-shadow   {box-shadow: .3em .3em 1em .125em #222; }
+.sm-shadow   {box-shadow: .25em .55em .75em .1em #333; } **/
+</style>
+</head>
+
+<body>
+<div id="content">
+  <div id="page">   <!-- width: 780px -->
+    <!----------------------------------------------------------------- OSCAR header -------------------------------------------------------------------->
+
+<style>
+.h-row   { margin: 0 auto; overflow: hidden; text-align: left; width: 850px; }  /** use this for header **/
+</style>
+<div id="top-nav">
+  <div class="h-row">
+    <div class="col grid-4"><a href="index.shtml"><img src="images/logo/logo-grey-270x100.gif" width="270" height="100" border="0" alt="The OSCAR Foundation"><BR></a> </div>
+    <div class="col grid-5 centered"><BR><BR>
+  
+    </div>
+    <div class="col grid-2">
+              <a href="OSCAR-about.shtml" class="black">about Oscar</a><BR>  
+              <a href="OSCAR-apply.shtml" class="black">apply for help</a><BR>
+              <a href="OSCAR-contact.shtml" class="black">contact us</a><BR>
+              <a href="OSCAR-donate.shtml" class="black">donate</a><BR>
+              <a href="OSCAR-successes.shtml" class="black">rehab successes</a><BR>
+              <a href="index.shtml" class="black">home</a>
+    </div>
+  </div>  <!-- end:  top row -->
+</div>  
+
+
+<BR><BR><BR>
+    <div class="align-left"><BR><img src="images/oscar-flying-245x285.jpg" width="245" height="285" border="0" alt="OSCAR Foundation photos - Oscar in cart" align="left"></div>
+                <div class="align-right"><BR><a href="OSCAR-donate.shtml"><img src="https://www.paypal.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" alt="donate"></a></div><BR>
+          The OSCAR Foundation, LLC, is a non-profit corporation that provides New Mexico pet owners financial assistance based on need so their pets can access surgery and physical rehabilitation to optimize mobility
+      and quality of life.      <div class="graph"><BR></div>
+      When pets require surgery or physical rehabilitation, sometimes the cost is beyond what many can bear. This often leads owners to surrender their loved pet to euthanasia or the pound with the
+      meager hope that someone will save their pet. For many, pets are like members of the family, and it is truly heartbreaking when we can't help them when they are in need. <div class="graph"><BR></div>
+
+      The OSCAR Foundation was created because of such circumstances.      <div class="graph"><BR></div>
+
+      <b> OSCAR: O</b>rganization for <b>S</b>pecialized <b>C</b>are in <b>A</b>nimal <b>R</b>ehabilitation.      <div class="graph"><BR></div>
+
+      Thank you for visiting OSCAR's website. We appreciate your consideration when making a <a href="OSCAR-donate.shtml">donation</a> for animal welfare or on behalf or in memory of a loved one. We
+      hope you will return often. <BR><BR><BR>
+
+
+      <!-- 09/15/23:  decided didn't need the white, may in the future, though, so see earlier revs -->
+          <!-- yard sale -->
+        <center>
+          <BR>
+          <img src="images/2024/oscar-yard-sale-fall-2024-web-475x615.png" width="475" height="615" alt="OSCAR Yard Sale, October 19th, 2024" class="img-shadow"><div class="graph"><BR></div>
+       </center>
+      <BR>
+      <center><a href="2024-fall-app.pdf">vendor application form</a> (pdf)</<BR><BR><BR>
+
+      <div class="graph"><BR></div>
+  </div>  <!-- end: id=page (border) -->
+<div class="graph"><BR></div>
+<style>
+#btm-nav  { background: #8790A2; color: #FFF; font-family: Muli, sans-serif; font-size: 11.5px; margin: 0 auto; text-align: center; width: 850px;}
+</style>
+<div id="btm-nav">
+  <center>
+  <a href="https://www.facebook.com/oscarfoundation">
+    <img src="images/btn-FB-25sq.png" width="25" height="25"  border="0" alt="Facebook"><BR>
+  </a><div class="graph"><BR></div>
+  <a href="OSCAR-about.shtml">about Oscar</a> &nbsp; | &nbsp;  <a href="OSCAR-apply.shtml">apply for help</a> &nbsp; | &nbsp;  <a href="OSCAR-contact.shtml">contact us</a> &nbsp; | &nbsp;  
+    <a href="OSCAR-donate.shtml">donate</a> &nbsp; | &nbsp; <!-- <a href="OSCAR-store.shtml">OSCAR store</a> &nbsp; | &nbsp;  --<a href="OSCAR-rehab.shtml">rehab info</a> &nbsp; | &nbsp;   -->
+    <a href="OSCAR-successes.shtml">rehab successes</a> &nbsp; | &nbsp;  <a href="index.shtml">home</a>
+    <div class="graph"><BR></div>
+	
+    <a href="OSCAR-contact.shtml">contact us</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;     &copy;  The O.S.C.A.R. Foundation, Inc.  All rights reserved.  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;     
+    <a href="mailto:webmaster@helposcar.org">webmaster</a> 	  <div class="graph"><BR></div> 
+  </center>    
+</div> 
+
+
+
+
+</div>   <!-- end: id=content -->
+
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+	"name": "backend",
+	"private": true,
+	"scripts": {
+		"dev": "wrangler dev --config wrangler.toml",
+		"deploy": "wrangler deploy --config wrangler.toml",
+		"preview": "wrangler versions upload --config wrangler.toml",
+		"types": "wrangler types worker-configuration.d.ts --config wrangler.toml"
+	},
+	"dependencies": {
+		"@helposcar/shared": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.11",
+		"wrangler": "^4.0.0"
+	}
+}

@@ -1,3 +1,5 @@
+import type { Submission } from "@helposcar/shared"
+
 const ADDRESS = "info@helposcar.org"
 const USING = [
 	"urn:ietf:params:jmap:core",
@@ -8,12 +10,6 @@ const USING = [
 interface Env {
 	FASTMAIL_TOKEN: string
 	ASSETS?: Fetcher // needed when the Worker also serves the site
-}
-
-interface Submission {
-	name: string
-	email: string
-	message: string
 }
 
 interface JmapSession {
