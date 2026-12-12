@@ -1,0 +1,14 @@
+{
+	"name": "frontend",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "tsc --project tsconfig.json"
+	},
+	"dependencies": {
+		"@helposcar/shared": "workspace:*"
+	},
+	"devDependencies": {
+		"typescript": "latest"
+	}
+}

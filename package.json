@@ -11,6 +11,7 @@
 		"deploy": "pnpm --filter backend deploy",
 		"preview": "pnpm --filter backend preview",
 		"types": "pnpm --filter backend types",
+		"build": "pnpm --filter frontend build",
 		"lint": "biome check --verbose --diagnostic-level=warn",
 		"format": "biome check --write"
 	},
