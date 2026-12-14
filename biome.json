@@ -12,7 +12,6 @@
 			"!LICENSE",
 			"!**/*.toml",
 			"!**/.nvmrc",
-			"!**/public",
 			"!**/worker-configuration.d.ts",
 			"!**/*.svg",
 			"!new_frontend_mockup",

@@ -7,9 +7,9 @@
 	"author": "Oliver Luke Fowler <olfowler@pm.me> (https://github.com/f-o-w-l)>",
 	"license": "MIT",
 	"scripts": {
-		"dev": "pnpm --filter backend dev",
-		"deploy": "pnpm --filter backend deploy",
-		"preview": "pnpm --filter backend preview",
+		"dev": "pnpm build && pnpm --filter backend dev",
+		"deploy": "pnpm build && pnpm --filter backend deploy",
+		"preview": "pnpm build && pnpm --filter backend preview",
 		"types": "pnpm --filter backend types",
 		"build": "pnpm --filter frontend build",
 		"lint": "biome check --verbose --diagnostic-level=warn",

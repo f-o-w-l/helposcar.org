@@ -35,10 +35,19 @@ export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const { pathname } = new URL(request.url)
 
-		if (pathname !== "/api/contact")
-			return env.ASSETS
-				? env.ASSETS.fetch(request)
-				: new Response("Not found", { status: 404 })
+		if (pathname !== "/api/contact") {
+			if (!env.ASSETS) return new Response("Not found", { status: 404 })
+
+			const assetResponse = await env.ASSETS.fetch(request)
+			if (assetResponse.status !== 404) return assetResponse
+
+			const notFoundUrl = new URL("/404.html", request.url)
+			const notFoundResponse = await env.ASSETS.fetch(notFoundUrl)
+			return new Response(notFoundResponse.body, {
+				status: 404,
+				headers: notFoundResponse.headers,
+			})
+		}
 
 		if (request.method !== "POST")
 			return new Response("Method not allowed", { status: 405 })

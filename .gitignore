@@ -1,9 +1,10 @@
 node_modules
 dist
+public
 
+.wrangler
 **.vars
 
 *.pdf
-**/public/images/**
 new_frontend_mockup
 new_images
