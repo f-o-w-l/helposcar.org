@@ -1,14 +1,21 @@
 {
-	"name": "frontend",
-	"private": true,
-	"type": "module",
-	"scripts": {
-		"build": "tsc --project tsconfig.json"
-	},
-	"dependencies": {
-		"@helposcar/shared": "workspace:*"
-	},
-	"devDependencies": {
-		"typescript": "latest"
-	}
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  },
+  "dependencies": {
+    "@helposcar/shared": "workspace:*",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  },
+  "packageManager": "pnpm@10.13.1"
 }

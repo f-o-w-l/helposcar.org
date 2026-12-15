@@ -1,21 +1,28 @@
 {
-	"name": "helposcar.org",
-	"private": true,
-	"version": "1.0.0",
-	"packageManager": "pnpm@10.13.1",
-	"description": "The OSCAR Foundation website",
-	"author": "Oliver Luke Fowler <olfowler@pm.me> (https://github.com/f-o-w-l)>",
-	"license": "MIT",
-	"scripts": {
-		"dev": "pnpm build && pnpm --filter backend dev",
-		"deploy": "pnpm build && pnpm --filter backend deploy",
-		"preview": "pnpm build && pnpm --filter backend preview",
-		"types": "pnpm --filter backend types",
-		"build": "pnpm --filter frontend build",
-		"lint": "biome check --verbose --diagnostic-level=warn",
-		"format": "biome check --write"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.6.10"
-	}
+  "name": "helposcar.org",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.13.1",
+  "description": "The OSCAR Foundation website",
+  "author": "Oliver Luke Fowler <olfowler@pm.me> (https://github.com/f-o-w-l)>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --parallel --filter backend --filter frontend dev",
+    "deploy": "pnpm build && pnpm --filter backend deploy",
+    "preview": "pnpm build && pnpm --filter backend preview",
+    "types": "pnpm --filter backend types",
+    "build": "pnpm --filter frontend build",
+    "lint": "eslint backend/worker.ts frontend/src packages/shared",
+    "format": "prettier --write \"backend/**/*.{ts,json}\" \"frontend/**/*.{ts,tsx,css,mjs,json}\" \"packages/**/*.{ts,tsx,json}\" \"eslint.config.mjs\" \"package.json\" \"pnpm-workspace.yaml\"",
+    "format:check": "prettier --check \"backend/**/*.{ts,json}\" \"frontend/**/*.{ts,tsx,css,mjs,json}\" \"packages/**/*.{ts,tsx,json}\" \"eslint.config.mjs\" \"package.json\" \"pnpm-workspace.yaml\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "prettier": "^3.8.1",
+    "typescript": "^5",
+    "typescript-eslint": "^8"
+  }
 }

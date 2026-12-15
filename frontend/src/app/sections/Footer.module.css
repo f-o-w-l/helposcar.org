@@ -1,0 +1,71 @@
+.foot {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(64px, 8vw, 110px) var(--pad) 40px;
+}
+.logo {
+  width: min(320px, 70vw);
+  height: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  margin: 56px 0 50px;
+}
+.grid h3 {
+  font: 800 12px/1 var(--text);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  margin-bottom: 12px;
+}
+.grid p,
+.grid address {
+  margin: 0;
+  font-style: normal;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.86);
+}
+.grid a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.mail {
+  overflow-wrap: anywhere;
+}
+.fine {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.contactForm {
+  margin-top: 42px;
+  padding: 30px;
+  max-width: 640px;
+  background: #fff;
+  border-radius: 22px;
+  color: var(--ink);
+}
+.contactForm h3 {
+  color: var(--ink);
+  font-size: 34px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .contactForm {
+    padding: 22px;
+  }
+}

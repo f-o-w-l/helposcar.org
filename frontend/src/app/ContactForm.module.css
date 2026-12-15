@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  gap: 14px;
+}
+.grid label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+.grid input,
+.grid textarea {
+  width: 100%;
+  border: 1.5px solid #cfc6db;
+  border-radius: 10px;
+  font: 500 16px/1.4 var(--text);
+  padding: 12px 14px;
+}
+.grid textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.honeypot {
+  position: absolute;
+  left: -10000px;
+}
+.status {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+}
