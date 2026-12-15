@@ -58,6 +58,12 @@ const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
         aria-labelledby="contact-form-title"
       >
         <h3 id="contact-form-title">Send OSCAR a message</h3>
+        <p>
+          Please don&apos;t use this form to submit your application for
+          assistance.
+          <br />
+          Use the questionaire above.
+        </p>
         <ContactForm />
       </section>
       <div className={styles.fine}>

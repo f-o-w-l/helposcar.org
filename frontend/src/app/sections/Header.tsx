@@ -18,24 +18,49 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
 
+  const movePaw = (link: HTMLAnchorElement) => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    const text = link.firstElementChild;
+    if (!(text instanceof HTMLElement)) return;
+    const menuRect = menu.getBoundingClientRect();
+    const textRect = text.getBoundingClientRect();
+    setPaw({
+      left: textRect.right - menuRect.left + 10,
+      top: textRect.top - menuRect.top + textRect.height / 2,
+    });
+  };
+
+  const onNavClick = () => {
+    setOpen(false);
+    setPaw(null);
+  };
+
   useEffect(() => {
     const update = () => {
       const headerHeight =
         headerRef.current?.getBoundingClientRect().height ?? 74;
+
       const isDark = [
         nameRef.current,
         storyRef.current,
         footerRef.current,
       ].some((section) => {
         if (!section) return false;
+
         const rect = section.getBoundingClientRect();
+
         return rect.top <= headerHeight && rect.bottom > headerHeight;
       });
+
       setDark(isDark);
     };
+
     update();
+
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
@@ -49,22 +74,11 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
         toggleRef.current?.focus();
       }
     };
+
     document.addEventListener("keydown", onKeyDown);
+
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
-
-  const movePaw = (link: HTMLAnchorElement) => {
-    const menu = menuRef.current;
-    if (!menu) return;
-    const text = link.firstElementChild;
-    if (!(text instanceof HTMLElement)) return;
-    const menuRect = menu.getBoundingClientRect();
-    const textRect = text.getBoundingClientRect();
-    setPaw({
-      left: textRect.right - menuRect.left + 10,
-      top: textRect.top - menuRect.top + textRect.height / 2,
-    });
-  };
 
   return (
     <header ref={headerRef} className={styles.bar} id="bar" data-dark={dark}>
@@ -129,7 +143,7 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
       >
         <a
           href="#about-oscar"
-          onClick={() => setOpen(false)}
+          onClick={onNavClick}
           onMouseEnter={(event) => movePaw(event.currentTarget)}
           onFocus={(event) => movePaw(event.currentTarget)}
         >
@@ -137,7 +151,7 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
         </a>
         <a
           href="#successes"
-          onClick={() => setOpen(false)}
+          onClick={onNavClick}
           onMouseEnter={(event) => movePaw(event.currentTarget)}
           onFocus={(event) => movePaw(event.currentTarget)}
         >
@@ -145,7 +159,7 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
         </a>
         <a
           href="#apply"
-          onClick={() => setOpen(false)}
+          onClick={onNavClick}
           onMouseEnter={(event) => movePaw(event.currentTarget)}
           onFocus={(event) => movePaw(event.currentTarget)}
         >
@@ -153,7 +167,7 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
         </a>
         <a
           href="#donate"
-          onClick={() => setOpen(false)}
+          onClick={onNavClick}
           onMouseEnter={(event) => movePaw(event.currentTarget)}
           onFocus={(event) => movePaw(event.currentTarget)}
         >

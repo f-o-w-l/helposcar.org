@@ -90,8 +90,10 @@ export default {
 
     try {
       const form = await request.formData();
+
+      // Check for bot honeypot
       if (form.get("enablefastpriority"))
-        return Response.json({ success: true }); // honeypot
+        return Response.json({ success: true });
 
       const getField = (key: string, max: number) =>
         String(form.get(key) ?? "")
@@ -126,6 +128,7 @@ async function sendMail(
   });
   if (!sessionRes.ok)
     throw new Error(`JMAP session failed: ${sessionRes.status}`);
+  
   const session = await sessionRes.json<JmapSession>();
   const accountId = session.primaryAccounts["urn:ietf:params:jmap:mail"];
 

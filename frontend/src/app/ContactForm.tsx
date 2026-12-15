@@ -59,7 +59,7 @@ export default function ContactForm() {
           <textarea name="message" maxLength={5000} required />
         </label>
         <label className={styles.honeypot} aria-hidden="true">
-          Leave this empty
+          Check this for priority processing.
           <input name="enablefastpriority" tabIndex={-1} autoComplete="off" />
         </label>
         <button className="btn" type="submit">
