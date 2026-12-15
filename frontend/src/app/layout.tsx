@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "images/favicon.ico",
+    icon: "assets/favicon.ico",
   },
   alternates: {
     canonical: "https://helposcar.org/",
