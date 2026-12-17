@@ -37,6 +37,12 @@ const guidelines = [
       "Pets helped by the Foundation are spayed or neutered, so this needs your agreement.",
   },
   {
+    question: "Are you willing and able to provide proof of income?",
+    answer: "yes",
+    message:
+      "The Foundation is a non-profit that helps people based on need, so proof of income is required.",
+  },
+  {
     question: "Is this your first application to OSCAR?",
     answer: "yes",
     message:
