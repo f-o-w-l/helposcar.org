@@ -76,6 +76,7 @@ const Story = forwardRef<HTMLElement>(function Story(_, forwardedRef) {
   return (
     <section
       ref={forwardedRef}
+      id="about-oscar"
       className={styles.story}
       aria-label="Oscar's story"
     >

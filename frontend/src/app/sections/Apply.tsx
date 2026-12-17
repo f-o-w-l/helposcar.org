@@ -61,7 +61,7 @@ export default function Apply() {
   const complete = Object.keys(answers).length === guidelines.length;
 
   return (
-    <section className={styles.apply}>
+    <section id="apply" className={styles.apply}>
       <div>
         <h2>Apply for help</h2>
         <p className={styles.lead}>

@@ -4,7 +4,7 @@ import styles from "./Donate.module.css";
 
 export default function Donate() {
   return (
-    <section className={styles.donate}>
+    <section id="donate" className={styles.donate}>
       <div>
         <h2>Donate any amount, however big or small</h2>
         <p className={styles.lead}>
