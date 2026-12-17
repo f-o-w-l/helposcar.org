@@ -1,16 +1,16 @@
 {
-	"compilerOptions": {
-		"target": "esnext",
-		"lib": ["esnext"],
-		"module": "preserve",
-		"moduleDetection": "force",
-		"strict": true,
-		"noUncheckedIndexedAccess": true,
-		"verbatimModuleSyntax": true,
-		"erasableSyntaxOnly": true,
-		"noEmit": true,
-		"skipLibCheck": true,
-		"types": ["./worker-configuration.d.ts"]
-	},
-	"include": ["./worker.ts", "./worker-configuration.d.ts"]
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["esnext"],
+    "module": "preserve",
+    "moduleDetection": "force",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["./worker-configuration.d.ts"]
+  },
+  "include": ["./worker.ts", "./worker-configuration.d.ts"]
 }

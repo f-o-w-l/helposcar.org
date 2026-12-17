@@ -1,12 +1,12 @@
 {
-	"name": "@helposcar/shared",
-	"private": true,
-	"type": "module",
-	"types": "./index.d.ts",
-	"exports": {
-		".": {
-			"types": "./index.d.ts",
-			"default": "./index.d.ts"
-		}
-	}
+  "name": "@helposcar/shared",
+  "private": true,
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.d.ts"
+    }
+  }
 }
