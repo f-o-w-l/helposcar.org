@@ -82,7 +82,7 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
   }, [open]);
 
   return (
-    <header ref={headerRef} className={styles.bar} id="bar" data-dark={dark}>
+    <header ref={headerRef} className={styles.bar} data-dark={dark}>
       <a
         className={styles.mark}
         href="#top"
@@ -114,7 +114,6 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
       <button
         ref={toggleRef}
         className={styles.menuToggle}
-        id="menu-toggle"
         type="button"
         aria-label="Open navigation menu"
         aria-expanded={open}
@@ -137,7 +136,6 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
       <nav
         ref={menuRef}
         className={styles.mobileMenu}
-        id="mobile-menu"
         aria-label="Mobile navigation"
         hidden={!open}
         onMouseLeave={() => setPaw(null)}
@@ -176,7 +174,6 @@ export default function Header({ nameRef, storyRef, footerRef }: HeaderProps) {
         </a>
         <span
           className={styles.mobileMenuPaw}
-          id="mobile-menu-paw"
           data-visible={paw !== null}
           style={paw ? { left: paw.left, top: paw.top } : undefined}
           aria-hidden="true"

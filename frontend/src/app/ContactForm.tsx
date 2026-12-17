@@ -34,12 +34,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form
-      id="contact-form"
-      action="/api/contact"
-      method="post"
-      onSubmit={submit}
-    >
+    <form action="/api/contact" method="post" onSubmit={submit}>
       <div className={styles.grid}>
         <label>
           Name
@@ -66,12 +61,7 @@ export default function ContactForm() {
         <button className="btn" type="submit">
           Send message
         </button>
-        <p
-          className={styles.status}
-          id="form-status"
-          role="status"
-          aria-live="polite"
-        >
+        <p className={styles.status} role="status" aria-live="polite">
           {status}
         </p>
       </div>

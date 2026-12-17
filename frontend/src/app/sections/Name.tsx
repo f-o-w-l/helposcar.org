@@ -30,7 +30,6 @@ const Name = forwardRef<HTMLElement>(function Name(_, forwardedRef) {
     <section
       ref={forwardedRef}
       className={styles.name}
-      id="name"
       aria-label="What OSCAR stands for"
     >
       <h2 className="sr-only">What OSCAR stands for</h2>

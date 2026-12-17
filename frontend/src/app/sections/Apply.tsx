@@ -55,7 +55,7 @@ export default function Apply() {
   const complete = Object.keys(answers).length === guidelines.length;
 
   return (
-    <section className={styles.apply} id="apply">
+    <section className={styles.apply}>
       <div>
         <h2>Apply for help</h2>
         <p className={styles.lead}>
@@ -108,13 +108,13 @@ export default function Apply() {
           We will review your application and let you know as quickly as we can.
         </p>
       </div>
-      <div className={styles.check} id="check">
+      <div className={styles.check}>
         <h3>Can OSCAR help?</h3>
         <p className={styles.sub}>
           A quick look at the Foundation&apos;s own guidelines before you fill
           out the form.
         </p>
-        <div id="qs">
+        <div>
           {guidelines.map((guideline, index) => (
             <div className={styles.question} key={guideline.question}>
               <span>{guideline.question}</span>
@@ -141,7 +141,6 @@ export default function Apply() {
         </div>
         <div
           className={`${styles.verdict}${complete && !missed ? ` ${styles.verdictOk}` : ""}`}
-          id="verdict"
           aria-live="polite"
         >
           {missed ? (

@@ -4,7 +4,7 @@ import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
-    <section className={styles.top} id="top">
+    <section className={styles.top}>
       <div>
         <h1>Help us give hope to other pets like Oscar</h1>
         <p className={styles.lead}>

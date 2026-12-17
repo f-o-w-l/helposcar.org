@@ -6,7 +6,7 @@ import styles from "./Footer.module.css";
 
 const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
   return (
-    <footer ref={ref} className={styles.foot} id="contact">
+    <footer ref={ref} className={styles.foot}>
       <Image
         className={styles.logo}
         src="assets/logo-white.svg"
