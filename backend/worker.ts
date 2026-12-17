@@ -128,7 +128,7 @@ async function sendMail(
   });
   if (!sessionRes.ok)
     throw new Error(`JMAP session failed: ${sessionRes.status}`);
-  
+
   const session = await sessionRes.json<JmapSession>();
   const accountId = session.primaryAccounts["urn:ietf:params:jmap:mail"];
 

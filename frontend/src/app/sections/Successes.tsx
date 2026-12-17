@@ -1,4 +1,5 @@
 import Image from "next/image";
+
 import styles from "./Successes.module.css";
 
 export default function Successes() {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+
 import styles from "./page.module.css";
 import Apply from "./sections/Apply";
 import Donate from "./sections/Donate";

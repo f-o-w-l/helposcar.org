@@ -1,6 +1,11 @@
+import "./globals.css";
+import "lenis/dist/lenis.css";
+
 import type { Metadata } from "next";
 import { Mulish, Titan_One } from "next/font/google";
-import "./globals.css";
+import ReactLenis from "lenis/react";
+
+import { baseUrl } from "./constants";
 
 const mulish = Mulish({
   subsets: ["latin"],
@@ -29,25 +34,22 @@ export const metadata: Metadata = {
       "msvalidate.01": "684705DD8FC42BAC09FCFFB2FD1928E8",
     },
   },
-  icons: {
-    icon: "assets/favicon.ico",
-  },
   alternates: {
-    canonical: "https://helposcar.org/",
+    canonical: baseUrl,
   },
   openGraph: {
     type: "website",
-    url: "https://helposcar.org/",
+    url: baseUrl,
     title: "The OSCAR Foundation",
     description: "Help us give hope to other pets like Oscar that need it.",
-    images: ["https://helposcar.org/assets/happy-face.webp"],
+    images: [`${baseUrl}/assets/happy-face.webp`],
   },
   twitter: {
     card: "summary_large_image",
     title: "The OSCAR Foundation",
     description:
       "Financial help for New Mexico pets that need surgery or physical rehabilitation.",
-    images: ["https://helposcar.org/assets/happy-face.webp"],
+    images: [`${baseUrl}/assets/happy-face.webp`],
   },
 };
 
@@ -61,6 +63,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className={`${mulish.variable} ${titanOne.variable}`}
       >
+        <ReactLenis
+          root
+          options={{
+            anchors: true,
+          }}
+        />
         {children}
       </body>
     </html>

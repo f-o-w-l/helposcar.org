@@ -1,6 +1,7 @@
 "use client";
 
 import { type SyntheticEvent, useState } from "react";
+
 import styles from "./ContactForm.module.css";
 
 export default function ContactForm() {

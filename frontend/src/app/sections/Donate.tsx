@@ -1,4 +1,5 @@
 import Image from "next/image";
+
 import styles from "./Donate.module.css";
 
 export default function Donate() {

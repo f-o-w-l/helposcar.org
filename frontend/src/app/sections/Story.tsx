@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { forwardRef, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+
 import styles from "./Story.module.css";
 
 const Story = forwardRef<HTMLElement>(function Story(_, forwardedRef) {
@@ -26,10 +27,12 @@ const Story = forwardRef<HTMLElement>(function Story(_, forwardedRef) {
 
     const update = () => {
       if (!chapters.length) return;
+
       const viewportHeight = window.innerHeight;
       const first = chapters[0].getBoundingClientRect();
       const last = chapters.at(-1)?.getBoundingClientRect();
       if (!last) return;
+
       const start = first.top + first.height * 0.3 - viewportHeight * 0.6;
       const end = last.top + last.height * 0.3 - viewportHeight * 0.6;
       const progress = Math.min(1, Math.max(0, -start / (end - start || 1)));
@@ -38,8 +41,10 @@ const Story = forwardRef<HTMLElement>(function Story(_, forwardedRef) {
         if (chapter.getBoundingClientRect().top < viewportHeight * 0.6)
           chapterIndex = index;
       });
+
       const finalChapterTop =
         chapters.at(-1)?.getBoundingClientRect().top ?? viewportHeight;
+
       const removalProgress = reducedMotion
         ? 1
         : Math.max(
@@ -50,6 +55,7 @@ const Story = forwardRef<HTMLElement>(function Story(_, forwardedRef) {
                 (viewportHeight * 0.75 - viewportHeight * 0.25),
             ),
           );
+
       setBandageStyle({
         transform: `translate(${removalProgress * 150}px, ${-progress * 4 - removalProgress * 120}px) rotate(${-progress * 7 - removalProgress * 38}deg)`,
         opacity: reducedMotion ? 0 : 1 - removalProgress,

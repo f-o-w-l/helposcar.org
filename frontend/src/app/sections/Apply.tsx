@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+
 import styles from "./Apply.module.css";
 
 const guidelines = [

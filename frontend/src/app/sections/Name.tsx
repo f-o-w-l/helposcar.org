@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useRef, useState } from "react";
+
 import styles from "./Name.module.css";
 
 const Name = forwardRef<HTMLElement>(function Name(_, forwardedRef) {

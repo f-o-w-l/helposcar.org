@@ -13,7 +13,7 @@
     "types": "pnpm --filter backend types",
     "build": "pnpm --filter frontend build",
     "lint": "eslint backend/worker.ts frontend/src packages/shared",
-    "format": "prettier --write \"backend/**/*.{ts,json}\" \"frontend/**/*.{ts,tsx,css,mjs,json}\" \"packages/**/*.{ts,tsx,json}\" \"eslint.config.mjs\" \"package.json\" \"pnpm-workspace.yaml\"",
+    "format": "pnpm lint --fix && prettier --write \"backend/**/*.{ts,json}\" \"frontend/**/*.{ts,tsx,css,mjs,json}\" \"packages/**/*.{ts,tsx,json}\" \"eslint.config.mjs\" \"package.json\" \"pnpm-workspace.yaml\"",
     "format:check": "prettier --check \"backend/**/*.{ts,json}\" \"frontend/**/*.{ts,tsx,css,mjs,json}\" \"packages/**/*.{ts,tsx,json}\" \"eslint.config.mjs\" \"package.json\" \"pnpm-workspace.yaml\""
   },
   "devDependencies": {
@@ -21,6 +21,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.5.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
     "prettier": "^3.8.1",
     "typescript": "^5",
     "typescript-eslint": "^8"

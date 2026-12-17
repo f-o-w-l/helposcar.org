@@ -2,6 +2,7 @@ import eslint from "@eslint/js";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import jsxA11y from "eslint-plugin-jsx-a11y";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
 import tseslint from "typescript-eslint";
 
 const frontendFiles = ["frontend/**/*.{js,mjs,ts,tsx}"];
@@ -35,4 +36,23 @@ export default [
     ...config,
     files: backendFiles,
   })),
+  {
+    plugins: {
+      "simple-import-sort": simpleImportSort,
+    },
+    rules: {
+      "simple-import-sort/imports": [
+        "error",
+        {
+          groups: [
+            ["^\\u0000"], // side-effect imports (e.g. "./globals.css")
+            ["^react", "^next", "^@?\\w"], // react/next first, then other packages
+            ["^@/"], // custom vite alias
+            ["^\\."], // relative imports
+          ],
+        },
+      ],
+      "simple-import-sort/exports": "error",
+    },
+  },
 ];
