@@ -73,7 +73,7 @@ export default {
       url.protocol = "https:";
       return permanentRedirect(url.toString());
     }
-    if (pathname === "/404.html") {
+    if (pathname === "/404.html" || pathname === "/404") {
       return serveNotFound(request, env);
     }
 
@@ -87,6 +87,9 @@ export default {
 
     if (request.method !== "POST")
       return new Response("Method not allowed", { status: 405 });
+
+    if (request.headers.get("Origin") !== url.origin)
+      return Response.json({ success: false }, { status: 403 });
 
     try {
       const form = await request.formData();
