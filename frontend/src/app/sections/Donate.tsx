@@ -26,7 +26,7 @@ export default function Donate() {
             Donate with PayPal
           </button>
         </form>
-        <p className={styles.thanks}>💜 Oscar thanks you for your help! 💜</p>
+        <p className={styles.thanks}>Oscar thanks you for your help! 💜</p>
       </div>
       <div className={styles.fair}>
         <figure className={styles.print}>

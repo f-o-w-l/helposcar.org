@@ -154,9 +154,10 @@ export default function Apply() {
             </>
           ) : complete ? (
             <>
-              It sounds like you can apply. Print the form, fill it out
-              completely, and send it with your veterinarian&apos;s diagnosis
-              and estimate.
+              It sounds like you can apply, but this is NOT a complete list of
+              requirements. Please print and fill out the application form
+              completely, and send it with your veterinarian&apos;s diagnosis,
+              estimate, and proof of income.
               <br />
               <a
                 className={styles.verdictButton}
