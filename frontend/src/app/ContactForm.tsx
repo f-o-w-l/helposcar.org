@@ -93,7 +93,6 @@ export default function ContactForm() {
         onLoad={renderWidget}
       />
       <form action="/api/contact" method="post" onSubmit={submit}>
-        <div ref={widgetRef} />
         <div className={styles.grid}>
           <label>
             Name
@@ -117,6 +116,7 @@ export default function ContactForm() {
             Check this for priority processing.
             <input name="enablefastpriority" tabIndex={-1} autoComplete="off" />
           </label>
+          <div ref={widgetRef} />
           <button
             className="btn"
             type="submit"
