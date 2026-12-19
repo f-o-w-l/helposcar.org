@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "clinyong.vscode-css-modules",
+    "mikestead.dotenv",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "eamodio.gitlens"
+  ]
+}
