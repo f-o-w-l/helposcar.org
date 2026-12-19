@@ -1,5 +1,7 @@
 import type { Submission } from "@helposcar/shared";
 
+import type { TurnstileVerifyResponse } from "./turnstile";
+
 const ADDRESS = "info@helposcar.org";
 const USING = [
   "urn:ietf:params:jmap:core",
@@ -9,6 +11,8 @@ const USING = [
 
 interface Env {
   FASTMAIL_TOKEN: string;
+  TURNSTILE_SECRET: string; // Cloudflare Turnstile secret
+  TURNSTILE_HOSTNAMES: string; // e.g. "helposcar.org,www.helposcar.org"
   ASSETS?: Fetcher; // needed when the Worker also serves the site
 }
 
@@ -77,46 +81,96 @@ export default {
       return serveNotFound(request, env);
     }
 
-    if (pathname !== "/api/contact") {
-      if (!env.ASSETS) return serveNotFound(request, env);
+    if (pathname === "/api/contact") {
+      if (request.method !== "POST")
+        return new Response("Method not allowed", { status: 405 });
 
-      const assetResponse = await env.ASSETS.fetch(request);
-      if (assetResponse.status !== 404) return assetResponse;
-      return serveNotFound(request, env);
-    }
+      if (request.headers.get("Origin") !== url.origin)
+        return Response.json({ success: false }, { status: 403 });
 
-    if (request.method !== "POST")
-      return new Response("Method not allowed", { status: 405 });
+      // Check for Turnstile token - Cloudflare Workers don't have .get() on body
+      const form = new URLSearchParams(await request.text());
+      const cfTurnstileResponse = form.get("cf-turnstile-response");
 
-    if (request.headers.get("Origin") !== url.origin)
-      return Response.json({ success: false }, { status: 403 });
-
-    try {
-      const form = await request.formData();
-
-      // Check for bot honeypot
-      if (form.get("enablefastpriority"))
-        return Response.json({ success: true });
-
-      const getField = (key: string, max: number) =>
-        String(form.get(key) ?? "")
-          .trim()
-          .slice(0, max);
-
-      const name = getField("name", 100).replace(/[\r\n]+/g, " ");
-      const email = getField("email", 200);
-      const message = getField("message", 5000);
-
-      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return Response.json({ success: false }, { status: 400 });
+      if (!cfTurnstileResponse || !env.TURNSTILE_SECRET) {
+        return Response.json({ success: false }, { status: 403 });
       }
 
-      await sendMail(env.FASTMAIL_TOKEN, { name, email, message });
-      return Response.json({ success: true });
-    } catch (err) {
-      console.error(err);
-      return Response.json({ success: false }, { status: 500 });
+      try {
+        const ip =
+          request.headers.get("CF-Connecting-IP") ??
+          request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim();
+
+        const verifyBody = new URLSearchParams({
+          secret: env.TURNSTILE_SECRET,
+          response: cfTurnstileResponse,
+          ...(ip && { remoteip: ip }),
+        });
+
+        const verifyResponse = await fetch(
+          "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            signal: AbortSignal.timeout(10_000),
+            body: verifyBody,
+          },
+        );
+
+        if (!verifyResponse.ok) {
+          const error = await verifyResponse.json().catch(() => ({}));
+          return Response.json({ success: false, error }, { status: 403 });
+        }
+
+        const verifyResult: TurnstileVerifyResponse =
+          await verifyResponse.json();
+        const allowedHostnames = new Set(
+          (env.TURNSTILE_HOSTNAMES ?? "").split(",").map((h) => h.trim()),
+        );
+        if (
+          !verifyResult.success ||
+          !allowedHostnames.has(verifyResult.hostname) ||
+          verifyResult.action !== "contact"
+        ) {
+          return Response.json({ success: false }, { status: 403 });
+        }
+      } catch (err) {
+        console.error(err);
+        return Response.json({ success: false }, { status: 403 });
+      }
+
+      try {
+        // Check for bot honeypot
+        if (form.get("enablefastpriority"))
+          return Response.json({ success: true });
+
+        const getField = (key: string, max: number) =>
+          String(form.get(key) ?? "")
+            .trim()
+            .slice(0, max);
+
+        const name = getField("name", 100).replace(/[\r\n]+/g, " ");
+        const email = getField("email", 200);
+        const message = getField("message", 5000);
+
+        if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return Response.json({ success: false }, { status: 400 });
+        }
+
+        await sendMail(env.FASTMAIL_TOKEN, { name, email, message });
+        return Response.json({ success: true });
+      } catch (err) {
+        console.error(err);
+        return Response.json({ success: false }, { status: 500 });
+      }
     }
+
+    // Serve static assets if available, otherwise return 404
+    if (!env.ASSETS) return serveNotFound(request, env);
+
+    const assetResponse = await env.ASSETS.fetch(request);
+    if (assetResponse.status !== 404) return assetResponse;
+    return serveNotFound(request, env);
   },
 } satisfies ExportedHandler<Env>;
 

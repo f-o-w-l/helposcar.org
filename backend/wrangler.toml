@@ -7,3 +7,11 @@ preview_urls = true
 directory = "../frontend/out"
 binding = "ASSETS"
 run_worker_first = true
+
+# Turnstile secrets
+[[env.TURNSTILE]]
+name = "TURNSTILE_SECRET"
+key_type = "text"
+
+[vars]
+TURNSTILE_HOSTNAMES = ["helposcar.org", "www.helposcar.org"]
