@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "types": ["cloudflare-turnstile"]
   },
   "include": [
     "next-env.d.ts",

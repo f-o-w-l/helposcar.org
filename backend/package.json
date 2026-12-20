@@ -9,7 +9,8 @@
     "types": "wrangler types worker-configuration.d.ts --config wrangler.toml"
   },
   "dependencies": {
-    "@helposcar/shared": "workspace:*"
+    "@helposcar/shared": "workspace:*",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

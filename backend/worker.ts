@@ -1,35 +1,13 @@
-import type { Submission } from "@helposcar/shared";
+import { ApplicationSchema } from "@helposcar/shared/application";
+import { ContactSchema } from "@helposcar/shared/contact";
 
-const ADDRESS = "info@helposcar.org";
-const USING = [
-  "urn:ietf:params:jmap:core",
-  "urn:ietf:params:jmap:mail",
-  "urn:ietf:params:jmap:submission",
-];
-
-interface Env {
-  FASTMAIL_TOKEN: string;
-  ASSETS?: Fetcher; // needed when the Worker also serves the site
-}
-
-interface JmapSession {
-  apiUrl: string;
-  primaryAccounts: Record<string, string>;
-}
-
-// Only the response fields this Worker reads
-interface JmapResult {
-  ids?: string[];
-  list?: { id: string; email: string }[];
-  created?: Record<string, unknown> | null;
-}
-
-type MethodCall = [
-  method: string,
-  args: Record<string, unknown>,
-  callId: string,
-];
-type MethodResponse = [method: string, result: JmapResult, callId: string];
+import {
+  readProtectedForm,
+  renderApplication,
+  validationErrorResponse,
+} from "./formValidation";
+import { mailErrorResponse, sendMail } from "./sendMail";
+import type { Env } from "./workerEnv";
 
 function permanentRedirect(location: string): Response {
   return new Response(null, {
@@ -77,123 +55,60 @@ export default {
       return serveNotFound(request, env);
     }
 
-    if (pathname !== "/api/contact") {
-      if (!env.ASSETS) return serveNotFound(request, env);
+    if (pathname === "/api/contact") {
+      const form = await readProtectedForm(request, env, "contact");
+      if (form instanceof Response) return form;
 
-      const assetResponse = await env.ASSETS.fetch(request);
-      if (assetResponse.status !== 404) return assetResponse;
-      return serveNotFound(request, env);
-    }
+      const parsed = ContactSchema.safeParse(Object.fromEntries(form));
+      if (!parsed.success) return validationErrorResponse(parsed.error);
+      const { name, email, message } = parsed.data;
 
-    if (request.method !== "POST")
-      return new Response("Method not allowed", { status: 405 });
-
-    if (request.headers.get("Origin") !== url.origin)
-      return Response.json({ success: false }, { status: 403 });
-
-    try {
-      const form = await request.formData();
-
-      // Check for bot honeypot
-      if (form.get("enablefastpriority"))
+      try {
+        await sendMail(env.FASTMAIL_TOKEN, {
+          fromName: "helposcar.org form",
+          replyTo: { name, email },
+          subject: `Website message from ${name}`,
+          body: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        });
         return Response.json({ success: true });
-
-      const getField = (key: string, max: number) =>
-        String(form.get(key) ?? "")
-          .trim()
-          .slice(0, max);
-
-      const name = getField("name", 100).replace(/[\r\n]+/g, " ");
-      const email = getField("email", 200);
-      const message = getField("message", 5000);
-
-      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return Response.json({ success: false }, { status: 400 });
+      } catch (err) {
+        return mailErrorResponse(err);
       }
-
-      await sendMail(env.FASTMAIL_TOKEN, { name, email, message });
-      return Response.json({ success: true });
-    } catch (err) {
-      console.error(err);
-      return Response.json({ success: false }, { status: 500 });
     }
+
+    if (pathname === "/api/application-submission") {
+      const form = await readProtectedForm(request, env, "application");
+      if (form instanceof Response) return form;
+
+      const parsed = ApplicationSchema.safeParse({
+        ...Object.fromEntries(form),
+        // an empty file input submits a zero-byte File, so drop those
+        attachments: form
+          .getAll("attachments")
+          .filter((v) => typeof v !== "string" && v.size > 0),
+      });
+      if (!parsed.success) return validationErrorResponse(parsed.error);
+      const app = parsed.data;
+
+      try {
+        await sendMail(env.FASTMAIL_TOKEN, {
+          fromName: "helposcar.org application form",
+          replyTo: { name: app.ownerName, email: app.ownerEmail },
+          subject: `Assistance application for ${app.petName} from ${app.ownerName}`,
+          body: renderApplication(app),
+          files: app.attachments,
+        });
+        return Response.json({ success: true });
+      } catch (err) {
+        return mailErrorResponse(err);
+      }
+    }
+
+    // Serve static assets if available, otherwise return 404
+    if (!env.ASSETS) return serveNotFound(request, env);
+
+    const assetResponse = await env.ASSETS.fetch(request);
+    if (assetResponse.status !== 404) return assetResponse;
+    return serveNotFound(request, env);
   },
 } satisfies ExportedHandler<Env>;
-
-async function sendMail(
-  token: string,
-  { name, email, message }: Submission,
-): Promise<void> {
-  const auth = { Authorization: `Bearer ${token}` };
-
-  const sessionRes = await fetch("https://api.fastmail.com/jmap/session", {
-    headers: auth,
-  });
-  if (!sessionRes.ok)
-    throw new Error(`JMAP session failed: ${sessionRes.status}`);
-
-  const session = await sessionRes.json<JmapSession>();
-  const accountId = session.primaryAccounts["urn:ietf:params:jmap:mail"];
-
-  const call = async (methodCalls: MethodCall[]): Promise<MethodResponse[]> => {
-    const res = await fetch(session.apiUrl, {
-      method: "POST",
-      headers: { ...auth, "Content-Type": "application/json" },
-      body: JSON.stringify({ using: USING, methodCalls }),
-    });
-    if (!res.ok) throw new Error(`JMAP request failed: ${res.status}`);
-    return (await res.json<{ methodResponses: MethodResponse[] }>())
-      .methodResponses;
-  };
-
-  const [mailboxes, identities] = await call([
-    ["Mailbox/query", { accountId, filter: { role: "drafts" } }, "m"],
-    ["Identity/get", { accountId }, "i"],
-  ]);
-  const draftsId = mailboxes?.[1].ids?.[0];
-  const identity = identities?.[1].list?.find(
-    (i) => i.email === ADDRESS || i.email === "*@helposcar.org",
-  );
-  if (!draftsId || !identity)
-    throw new Error("Missing drafts mailbox or sending identity");
-
-  const results = await call([
-    [
-      "Email/set",
-      {
-        accountId,
-        create: {
-          draft: {
-            mailboxIds: { [draftsId]: true },
-            keywords: { $draft: true },
-            from: [{ name: "helposcar.org form", email: ADDRESS }],
-            to: [{ email: ADDRESS }],
-            replyTo: [{ name, email }],
-            subject: `Website message from ${name}`,
-            textBody: [{ partId: "body", type: "text/plain" }],
-            bodyValues: {
-              body: { value: `Name: ${name}\nEmail: ${email}\n\n${message}` },
-            },
-          },
-        },
-      },
-      "e",
-    ],
-    [
-      "EmailSubmission/set",
-      {
-        accountId,
-        create: { send: { emailId: "#draft", identityId: identity.id } },
-        onSuccessDestroyEmail: ["#send"],
-      },
-      "s",
-    ],
-  ]);
-
-  const submission = results.find(
-    ([method, , id]) => method === "EmailSubmission/set" && id === "s",
-  );
-  if (!submission?.[1].created?.send) {
-    throw new Error(`Send failed: ${JSON.stringify(results)}`);
-  }
-}
