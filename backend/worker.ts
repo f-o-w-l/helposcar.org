@@ -7,6 +7,7 @@ import {
   validationErrorResponse,
 } from "./formValidation";
 import { mailErrorResponse, sendMail } from "./sendMail";
+import type { Env } from "./workerEnv";
 
 function permanentRedirect(location: string): Response {
   return new Response(null, {

@@ -3,6 +3,7 @@ import type { Application } from "@helposcar/shared/application";
 import * as z from "zod";
 
 import { verifyTurnstile } from "./turnstile";
+import type { Env } from "./workerEnv";
 
 // Labels and order for the email body
 const APPLICATION_LAYOUT = [
