@@ -1,0 +1,116 @@
+.top {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding: 110px var(--pad) 64px;
+  position: relative;
+}
+.top h1 {
+  font-size: clamp(54px, 8.4vw, 110px);
+  max-width: 11ch;
+}
+.lead {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  max-width: 36ch;
+  margin: 28px 0 34px;
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.stage {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 380px);
+  aspect-ratio: 3/3.6;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.stage figure {
+  position: absolute;
+  width: 217px;
+  background: #fff;
+  padding: 10px 10px 12px;
+  box-shadow:
+    0 18px 40px -14px rgba(20, 18, 24, 0.55),
+    0 2px 6px rgba(20, 18, 24, 0.18);
+  margin: 0;
+}
+.stage figure img {
+  width: 100%;
+  height: auto;
+}
+.photoOne {
+  right: 6%;
+  top: 4%;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+.stage .photoTwo {
+  left: 0;
+  bottom: 2%;
+  width: 254px;
+  transform: rotate(-6deg);
+}
+.note {
+  position: absolute;
+  left: var(--pad);
+  bottom: 22px;
+  font: 700 13px/1 var(--text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.actions .btn {
+  flex: 0 1 auto;
+}
+.actions .btn:last-child {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: 1fr;
+    padding-top: 96px;
+    min-height: auto;
+    gap: 8px;
+  }
+  .top h1 {
+    font-size: clamp(46px, 13.4vw, 80px);
+  }
+  .lead {
+    margin: 20px 0 24px;
+  }
+  .stage {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: auto;
+    height: 250px;
+    order: -1;
+    margin: 0 auto;
+  }
+  .stage .photoOne {
+    width: 150px;
+    right: 6%;
+    top: 0;
+  }
+  .stage .photoTwo {
+    width: 170px;
+    left: 4%;
+    bottom: 4px;
+  }
+  .note {
+    display: none;
+  }
+  .actions .btn {
+    flex: 1 1 auto;
+  }
+}
