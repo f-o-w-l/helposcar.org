@@ -1,3 +1,5 @@
+import type { Env } from "./workerEnv";
+
 export type TurnstileErrorCode =
   | "missing-input-secret"
   | "invalid-input-secret"
@@ -33,3 +35,44 @@ export interface TurnstileErrorResponse {
 
 export type TurnstileVerifyResponse =
   TurnstileSuccessResponse | TurnstileErrorResponse;
+
+export const verifyTurnstile = async (
+  request: Request,
+  env: Env,
+  token: string,
+  action: string,
+): Promise<boolean> => {
+  try {
+    const ip =
+      request.headers.get("CF-Connecting-IP") ??
+      request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim();
+
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        signal: AbortSignal.timeout(10_000),
+        body: new URLSearchParams({
+          secret: env.TURNSTILE_SECRET,
+          response: token,
+          ...(ip && { remoteip: ip }),
+        }),
+      },
+    );
+    if (!res.ok) return false;
+
+    const result: TurnstileVerifyResponse = await res.json();
+    const allowedHostnames = new Set(
+      (env.TURNSTILE_HOSTNAMES ?? "").split(",").map((h) => h.trim()),
+    );
+    return (
+      result.success &&
+      allowedHostnames.has(result.hostname) &&
+      result.action === action
+    );
+  } catch (err) {
+    console.error(err);
+    return false;
+  }
+};
